@@ -214,10 +214,11 @@
     <div class="container is-max-desktop">
       <h2 class="title is-3 has-text-centered">Method</h2>
       <div class="content method-list">
-        <p><strong>Counter-perturbation.</strong> APC combines the local neighborhood of each point with the global shape, then predicts an offset that neutralizes the attack at that point. Adding the offsets to the input gives the purified point cloud.</p>
-        <p><strong>Consistency losses.</strong> APC trains on clean&ndash;adversarial pairs. A geometric loss aligns the purified and clean points in data space, and a semantic loss aligns their global features in feature space.</p>
-        <p><strong>Hybrid training.</strong> Training on a single attack overfits to it. APC trains jointly on shifting, shape-aware shifting and dropping attacks, so one module also handles attacks it has not seen.</p>
-        <p><strong>Plug-and-play inference.</strong> APC changes only the input, so a frozen APC protects other models without retraining, in a single forward pass.</p>
+        <p>Existing defenses force a choice. Input-level defenses clean the point cloud and work with any model, but their robustness is limited because they lack an explicit defensive objective. Model-level defenses are strong, but every model has to be retrained from scratch. APC removes this trade-off: it stays at the input, so it transfers, and it learns directly from attacks, so it is robust.</p>
+        <p><strong>Counter-perturbation: answering the attack point by point.</strong> Adversarial attacks change each shape differently, so a fixed filtering rule cannot undo them all. APC instead predicts an offset for every point that counteracts the attack on it. Local neighborhoods reveal which points are out of place, and the global shape, which stays relatively stable under local perturbations, provides the context to correct them.</p>
+        <p><strong>Consistency losses: restoring both shape and meaning.</strong> A purified point cloud should look like the original and also be understood like it. Using clean&ndash;adversarial pairs, a geometric loss brings the points back to the clean shape, while a semantic loss brings the features back to what the model would extract from the clean input.</p>
+        <p><strong>Hybrid training: preparing for attacks not yet seen.</strong> A defense is only useful if it holds against attacks it was not trained on. Trained on a single attack, APC nearly recovers clean accuracy on that attack but drops on the others. We therefore train it jointly on attacks that corrupt a shape in different ways. With the same amount of training data, going from one attack type to three raises the average adversarial accuracy of PointNet on ModelNet40 from 75.5% to 84.7%.</p>
+        <p><strong>Frozen inference: one module, many models.</strong> Because APC only changes the input, a trained APC can be placed in front of another model as it is. Neither APC nor the model needs retraining.</p>
       </div>
     </div>
   </section>
@@ -227,8 +228,8 @@
     <div class="container is-max-desktop">
       <h2 class="title is-3 has-text-centered">Results</h2>
 
-      <h3 class="title is-4 result-title">Defense against adversarial attacks</h3>
-      <p class="result-text">APC reaches the highest average adversarial accuracy on every victim model and both datasets. It outperforms model-level defenses too, although it only changes the input.</p>
+      <h3 class="title is-4 result-title">Stronger than defenses built into the model</h3>
+      <p class="result-text">Input-level defenses usually pay for their flexibility with weaker robustness. APC does not: it has the highest average accuracy for every victim model on both datasets, 1.6 to 5.8 points above the best model-level defense. It also holds up on real scans. IF-Defense, the strongest input-level baseline on ModelNet40, falls to between 42% and 51% on ScanObjectNN, while APC stays between 76% and 83%.</p>
       <div class="table-container">
         <table class="table is-fullwidth results-table">
           <thead>
@@ -252,8 +253,8 @@
       </div>
       <p class="table-note">Adversarial accuracy (%), averaged over 11 attacks on ModelNet40 and 7 on ScanObjectNN (OBJ_ONLY split), in the untargeted white-box setting. Columns are victim models. Bold marks the best in each column. See the paper for results per attack.</p>
 
-      <h3 class="title is-4 result-title">Cross-model transfer</h3>
-      <p class="result-text">Trained on one source model and applied to another without retraining, APC beats every model-agnostic baseline in 10 of 12 transfer cases. The exception is PointNet as the target on ModelNet40, where IF-Defense leads.</p>
+      <h3 class="title is-4 result-title">Train once, defend unseen models</h3>
+      <p class="result-text">Robustness is most practical when it does not have to be rebuilt for every model. Here APC is trained with one source model, then protects a different model against attacks aimed at that model. It beats every model-agnostic baseline in 10 of 12 transfer cases. The exception is PointNet as the target on ModelNet40, where IF-Defense leads.</p>
       <div class="table-container">
         <table class="table is-fullwidth results-table">
           <thead>
@@ -275,8 +276,8 @@
       </div>
       <p class="table-note">Average adversarial accuracy (%). Columns are target models, and both the target model and the attacks on it are unseen when training APC. Bold marks the best in each column.</p>
 
-      <h3 class="title is-4 result-title">Efficiency</h3>
-      <p class="result-text">APC purifies a point cloud in a single forward pass, with the lowest inference time and the fewest parameters among network-based input-level defenses.</p>
+      <h3 class="title is-4 result-title">Light enough to leave on</h3>
+      <p class="result-text">A defense runs on every input, so its cost matters as much as its accuracy. APC needs a single forward pass of a 0.2M-parameter network. It takes 0.002 seconds per point cloud, over 1,000 times faster than the optimization-based IF-Defense, with a tenth of the parameters.</p>
       <div class="table-container">
         <table class="table is-fullwidth results-table">
           <thead>
