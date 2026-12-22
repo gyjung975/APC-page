@@ -214,11 +214,11 @@
     <div class="container is-max-desktop">
       <h2 class="title is-3 has-text-centered">Method</h2>
       <div class="content method-list">
-        <p>Existing defenses force a choice. Input-level defenses clean the point cloud and work with any model, but their robustness is limited because they lack an explicit defensive objective. Model-level defenses are strong, but every model has to be retrained from scratch. APC removes this trade-off: it stays at the input, so it transfers, and it learns directly from attacks, so it is robust.</p>
-        <p><strong>Counter-perturbation: answering the attack point by point.</strong> Adversarial attacks change each shape differently, so a fixed filtering rule cannot undo them all. APC instead predicts an offset for every point that counteracts the attack on it. Local neighborhoods reveal which points are out of place, and the global shape, which stays relatively stable under local perturbations, provides the context to correct them.</p>
-        <p><strong>Consistency losses: restoring both shape and meaning.</strong> A purified point cloud should look like the original and also be understood like it. Using clean&ndash;adversarial pairs, a geometric loss brings the points back to the clean shape, while a semantic loss brings the features back to what the model would extract from the clean input.</p>
-        <p><strong>Hybrid training: preparing for attacks not yet seen.</strong> A defense is only useful if it holds against attacks it was not trained on. Trained on a single attack, APC nearly recovers clean accuracy on that attack but drops on the others. We therefore train it jointly on attacks that corrupt a shape in different ways. With the same amount of training data, going from one attack type to three raises the average adversarial accuracy of PointNet on ModelNet40 from 75.5% to 84.7%.</p>
-        <p><strong>Frozen inference: one module, many models.</strong> Because APC only changes the input, a trained APC can be placed in front of another model as it is. Neither APC nor the model needs retraining.</p>
+        <p>Input-level defenses transfer across models but offer limited robustness. Model-level defenses are robust but must be retrained for every model. APC achieves both by learning to defend at the input.</p>
+        <p><strong>Counter-perturbation.</strong> Predicts an offset for every point to counter the attack on it, guided by local geometry and global shape.</p>
+        <p><strong>Consistency losses.</strong> Restore both the shape and its meaning, by matching the clean point cloud in data space and in feature space.</p>
+        <p><strong>Hybrid training.</strong> Learns from several types of attack at once, so the defense also holds against attacks it has never seen.</p>
+        <p><strong>Plug-and-play.</strong> Once trained, a frozen APC protects unseen models with a single forward pass and no retraining.</p>
       </div>
     </div>
   </section>
