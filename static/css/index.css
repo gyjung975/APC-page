@@ -749,5 +749,122 @@ a:focus {
   }
 }
 
+/* Paper figures, result tables and poster */
+/* .hero is a flex column, so keep wide tables from stretching the container */
+.section.hero > .container {
+  width: 100%;
+}
+
+.publication-title sup {
+  font-size: 0.6em;
+}
+
+.publication-authors .publication-venue {
+  color: var(--primary-color);
+}
+
+.paper-figure {
+  margin: 0 auto 2rem;
+}
+
+.paper-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+}
+
+.paper-figure figcaption,
+.table-note {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.table-container + .table-note {
+  margin-top: -0.75rem;
+}
+
+.method-list {
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.result-title {
+  margin: 3rem 0 1rem !important;
+}
+
+.title.is-3 + .result-title {
+  margin-top: 0 !important;
+}
+
+.result-text {
+  margin-bottom: 1.25rem;
+}
+
+.table.results-table th,
+.table.results-table td {
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.results-table tbody th {
+  font-weight: 500;
+}
+
+.table.results-table th:first-child {
+  text-align: left;
+}
+
+.results-table .group th {
+  background: var(--background-accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.results-table .ours {
+  background: #eff6ff;
+}
+
+.results-table .ours th {
+  font-weight: 700;
+}
 
 
+@media screen and (max-width: 768px) {
+  .results-table {
+    font-size: 0.8rem;
+  }
+
+  .table.results-table th,
+  .table.results-table td {
+    padding: 0.5rem 0.3rem;
+  }
+
+  .paper-figure img {
+    padding: 0.5rem;
+  }
+}
+
+.svg-icon {
+  width: auto;
+  height: 1em;
+  flex-shrink: 0;
+}
+
+/* Two-row table headers */
+.table.results-table thead th[rowspan] {
+  vertical-align: bottom;
+}
+
+.table.results-table .subhead th,
+.table.results-table .subhead th:first-child {
+  text-align: center;
+  font-size: 0.9em;
+}
