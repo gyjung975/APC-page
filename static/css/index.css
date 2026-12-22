@@ -868,3 +868,94 @@ a:focus {
   text-align: center;
   font-size: 0.9em;
 }
+
+/* More Research menu */
+.site-nav {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+}
+
+.home-link {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  color: var(--text-primary);
+}
+
+.home-link:hover {
+  color: var(--primary-color);
+}
+
+.research-menu {
+  position: relative;
+}
+
+.research-menu summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.research-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.research-menu summary:hover,
+.research-menu[open] summary {
+  background: var(--background-accent);
+  color: var(--primary-color);
+}
+
+.research-menu summary:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: -2px;
+}
+
+.menu-arrow {
+  color: var(--primary-color);
+}
+
+.research-menu[open] .menu-arrow {
+  transform: rotate(180deg);
+}
+
+.research-menu ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 100%;
+  padding: 0.5rem 0;
+  background: var(--background-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+  box-shadow: var(--shadow-lg);
+}
+
+.research-menu li a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.research-menu li a:hover {
+  background: var(--background-accent);
+  color: var(--primary-color);
+}
+
+.research-menu li a[aria-current] {
+  font-weight: 600;
+}
+
+.research-menu li span {
+  margin-left: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+}

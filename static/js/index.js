@@ -51,3 +51,17 @@ window.addEventListener('scroll', function() {
         scrollButton.classList.remove('visible');
     }
 });
+
+// Close the More Research menu on an outside click or Escape
+document.addEventListener('click', function(event) {
+    const menu = document.querySelector('.research-menu');
+    if (menu && !menu.contains(event.target)) menu.open = false;
+});
+
+document.addEventListener('keydown', function(event) {
+    const menu = document.querySelector('.research-menu');
+    if (event.key === 'Escape' && menu && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+    }
+});
